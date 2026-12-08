@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Artismix — Ouranos</title>
+<style>
+  :root {
+    --canvas: #08090a;
+    --surface: #161718;
+    --surface-2: #202124;
+    --surface-hover: #2a2c30;
+    --stroke: rgba(255, 255, 255, 0.09);
+    --stroke-hi: rgba(255, 255, 255, 0.18);
+    --ink: #f8f9fa;
+    --ink-2: #9aa0a6;
+    --ink-3: #6c727a;
+    --white: #ffffff;
+    --black: #0a0a0a;
+    --ok: #34d399;
+    --warn: #f59e0b;
+    --err: #f87171;
+    --sans: "Inter", "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 13px;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+
+  /* ── FULL-BLEED 3D STAGE ────────────────────────────────────────────────── */
+  .stage {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background: var(--canvas);
+    overflow: hidden;
+  }
+  #canvas3d {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: grab;
+  }
+  #canvas3d:active { cursor: grabbing; }
+
+  /* ── FLOATING TOP CHROME (FLOW STYLE) ───────────────────────────────────── */
+  .topbar {
+    position: absolute;
+    top: 16px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 20;
+    user-select: none;
+  }
+  .top-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    pointer-events: auto;
+  }
+
+  .brand-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    height: 38px;
+    padding: 0 14px;
+    border-radius: 99px;
+    background: rgba(22, 23, 24, 0.82);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--stroke);
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .brand-pill .ver {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink-2);
+    padding-left: 8px;
+    border-left: 1px solid var(--stroke);
+  }
+
+  .pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 13px;
+    border-radius: 99px;
+    background: rgba(22, 23, 24, 0.82);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--stroke);
+    color: var(--ink-2);
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.14s, color 0.14s, border-color 0.14s, transform 0.1s;
+  }
+  .pill-btn:hover {
+    background: var(--surface-hover);
+    color: var(--ink);
+    border-color: var(--stroke-hi);
+  }
+  .pill-btn:active { transform: scale(0.98); }
+  .pill-btn.active {
+    background: var(--surface-2);
+    color: var(--ink);
+    border-color: var(--stroke-hi);
+  }
+  .pill-btn.white {
+    background: var(--white);
+    color: var(--black);
+    border-color: transparent;
+    font-weight: 600;
+  }
+  .pill-btn.white:hover { opacity: 0.9; background: var(--white); color: var(--black); }
+
+  .center-meta {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 34px;
+    padding: 0 14px;
+    border-radius: 99px;
+    background: rgba(22, 23, 24, 0.68);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--stroke);
+  }
+  .center-title {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .center-dims {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .gpu-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ok);
+  }
+  .gpu-dot.busy { background: var(--warn); }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+  /* ── FLOATING ASSET DRAWER (SLIDE-OVER LEFT) ────────────────────────────── */
+  .drawer {
+    position: absolute;
+    top: 66px;
+    left: 20px;
+    bottom: 24px;
+    width: 284px;
+    border-radius: 20px;
+    background: rgba(20, 21, 23, 0.92);
+    backdrop-filter: blur(22px);
+    border: 1px solid var(--stroke);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 25;
+    transform: translateX(0);
+    opacity: 1;
+    transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.18s;
+  }
+  .drawer.closed {
+    transform: translateX(-320px);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px 10px;
+  }
+  .drawer-head span { font-size: 13px; font-weight: 600; }
+  .icon-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: var(--ink-2);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.12s, color 0.12s;
+  }
+  .icon-btn:hover { background: var(--surface-hover); color: var(--ink); }
+
+  .drop-slot {
+    margin: 0 14px 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px dashed var(--stroke-hi);
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-2);
+    cursor: pointer;
+    transition: background 0.14s, color 0.14s, border-color 0.14s;
+  }
+  .drop-slot:hover, .drop-slot.drag {
+    background: var(--surface-2);
+    color: var(--ink);
+    border-color: var(--ink-2);
+  }
+
+  .drawer-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 2px 10px 12px;
+  }
+  .drawer-list::-webkit-scrollbar { width: 4px; }
+  .drawer-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 2px; }
+  .grp-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--ink-3);
+    padding: 10px 8px 5px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .asset-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.12s;
+  }
+  .asset-item:hover { background: var(--surface-2); }
+  .asset-item.active { background: var(--surface-hover); }
+  .asset-item .t { font-size: 12.5px; font-weight: 500; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .asset-item .s { font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); white-space: nowrap; }
+
+  .drawer-pal {
+    border-top: 1px solid var(--stroke);
+    padding: 10px 14px 12px;
+  }
+  .pal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px 10px;
+    margin-top: 6px;
+  }
+  .pal-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--ink-2);
+    min-width: 0;
+  }
+  .pal-left { display: flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sw { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.2); }
+
+  /* ── RIGHT FLOATING VIEW TOOLS (MINIMAL VERTICAL PILL) ──────────────────── */
+  .view-tools {
+    position: absolute;
+    top: 68px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    z-index: 20;
+    user-select: none;
+  }
+  .cam-bar {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 99px;
+    background: rgba(22, 23, 24, 0.82);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--stroke);
+  }
+  .cam-bar button {
+    border: none;
+    background: transparent;
+    color: var(--ink-2);
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 99px;
+    cursor: pointer;
+    transition: background 0.12s, color 0.12s;
+  }
+  .cam-bar button:hover, .cam-bar button.on {
+    background: var(--surface-hover);
+    color: var(--ink);
+  }
+  .slice-pop {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    border-radius: 99px;
+    background: rgba(22, 23, 24, 0.88);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--stroke);
+    font-size: 11.5px;
+    color: var(--ink-2);
+  }
+  .slice-pop input[type="range"] { width: 120px; accent-color: var(--white); cursor: pointer; }
+
+  /* ── GOOGLE FLOW FLOATING PROMPT COMPOSER (BOTTOM CENTER) ───────────────── */
+  .composer-wrap {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(700px, calc(100vw - 40px));
+    z-index: 22;
+  }
+  .composer {
+    background: rgba(22, 23, 24, 0.9);
+    backdrop-filter: blur(24px);
+    border: 1px solid var(--stroke-hi);
+    border-radius: 24px;
+    padding: 12px 14px 10px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+    transition: border-color 0.16s, box-shadow 0.16s;
+  }
+  .composer:focus-within {
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 24px 72px rgba(0, 0, 0, 0.72);
+  }
+
+  .attachments {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .att-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 8px 4px 5px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--stroke);
+    font-size: 11.5px;
+    color: var(--ink);
+  }
+  .att-thumb {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    object-fit: cover;
+    background: #111;
+  }
+  .att-rm {
+    border: none;
+    background: transparent;
+    color: var(--ink-2);
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+    padding: 0 2px;
+  }
+  .att-rm:hover { color: var(--ink); }
+
+  .prompt-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 14.5px;
+    line-height: 1.5;
+    resize: none;
+    min-height: 28px;
+    max-height: 120px;
+    padding: 2px 4px 8px;
+  }
+  .prompt-input::placeholder { color: var(--ink-3); }
+
+  .composer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .bar-left {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tool-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 30px;
+    padding: 0 11px;
+    border-radius: 99px;
+    background: var(--surface-2);
+    border: 1px solid var(--stroke);
+    color: var(--ink-2);
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.12s, color 0.12s, border-color 0.12s;
+  }
+  .tool-pill:hover {
+    background: var(--surface-hover);
+    color: var(--ink);
+    border-color: var(--stroke-hi);
+  }
+  select.tool-pill {
+    appearance: none;
+    padding-right: 22px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%239aa0a6' stroke-width='2.2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    color: var(--ink);
+    outline: none;
+  }
+  select.tool-pill option { background: #1a1b1e; color: var(--ink); }
+
+  .send-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: var(--white);
+    color: var(--black);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.12s, opacity 0.14s;
+  }
+  .send-btn:hover { transform: scale(1.05); }
+  .send-btn:active { transform: scale(0.95); }
+  .send-btn:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
+
+  /* Floating settings popover right above composer */
+  .settings-pop {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 0;
+    width: 300px;
+    padding: 14px 16px;
+    border-radius: 18px;
+    background: rgba(22, 23, 24, 0.96);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--stroke-hi);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65);
+  }
+  .set-row { margin-bottom: 12px; }
+  .set-row:last-child { margin-bottom: 0; }
+  .set-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: var(--ink-2);
+    margin-bottom: 5px;
+  }
+  .set-row input[type="range"] { width: 100%; accent-color: var(--white); cursor: pointer; }
+  .set-row input[type="number"] {
+    width: 100%;
+    background: var(--canvas);
+    border: 1px solid var(--stroke);
+    border-radius: 8px;
+    padding: 6px 9px;
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 12px;
+    outline: none;
+  }
+
+  /* Toast */
+  .toast {
+    position: absolute;
+    top: 66px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 8px 15px;
+    border-radius: 99px;
+    background: rgba(28, 30, 34, 0.94);
+    border: 1px solid var(--stroke-hi);
+    color: var(--ink);
+    font-size: 12.5px;
+    display: none;
+    z-index: 40;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  }
+  .toast.error { border-color: var(--err); color: #fecaca; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <canvas id="canvas3d"></canvas>
+  <div id="toast" class="toast"></div>
+
+  <!-- TOP FLOATING BAR -->
+  <header class="topbar">
+    <div class="top-group">
+      <div class="brand-pill">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2.5L20.5 7.4V16.6L12 21.5L3.5 16.6V7.4L12 2.5Z" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M12 2.5V12M12 12L20.5 7.4M12 12L3.5 7.4M12 12V21.5" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.5"/>
+        </svg>
+        <span>Artismix</span>
+        <span class="ver">Ouranos</span>
+      </div>
+      <button class="pill-btn active" id="btnDrawer" onclick="toggleDrawer()">资产库</button>
+    </div>
+
+    <div class="center-meta" id="centerMeta">
+      <span class="center-title" id="infoTitle">Ouranos</span>
+      <span class="center-dims" id="infoMeta">--</span>
+    </div>
+
+    <div class="top-group">
+      <div class="pill-btn" style="cursor:default;">
+        <span class="gpu-dot" id="gpuDot"></span>
+        <span class="mono" id="gpuText" style="font-size:11px;">--</span>
+      </div>
+      <a class="pill-btn white hidden" id="btnDownload" download>导出 .schem</a>
+    </div>
+  </header>
+
+  <!-- FLOATING ASSET DRAWER -->
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <span>资产库</span>
+      <div style="display:flex;gap:2px;">
+        <button class="icon-btn" onclick="refreshStatus()" title="刷新">↻</button>
+        <button class="icon-btn" onclick="toggleDrawer()" title="收起">×</button>
+      </div>
+    </div>
+
+    <div class="drop-slot" id="inspectDrop" onclick="document.getElementById('inspectFile').click()">
+      打开或拖入 .schem / .litematic / .obj
+    </div>
+    <input type="file" id="inspectFile" accept=".schem,.litematic,.schematic,.obj,.glb,.gltf,.stl" class="hidden" onchange="handleInspectUpload(this)" />
+
+    <div class="drawer-list" id="galleryList"></div>
+
+    <div class="drawer-pal">
+      <div class="grp-label" style="padding:0;"><span>材质构成</span></div>
+      <div class="pal-grid" id="palGrid"></div>
+    </div>
+  </aside>
+
+  <!-- RIGHT FLOATING VIEW TOOLS -->
+  <div class="view-tools">
+    <div class="cam-bar">
+      <button onclick="setCam('iso')">等轴测</button>
+      <button onclick="setCam('top')">俯视</button>
+      <button onclick="setCam('front')">正视</button>
+      <button id="btnSpin" onclick="toggleSpin()">旋转</button>
+      <button id="btnSliceToggle" onclick="toggleSlicePop()">剖面</button>
+    </div>
+    <div class="slice-pop hidden" id="slicePop">
+      <span>Y</span>
+      <input type="range" id="sliceSlider" min="1" max="64" value="64" oninput="applySlice(this.value)" />
+      <span class="mono" id="sliceVal">64/64</span>
+    </div>
+  </div>
+
+  <!-- GOOGLE FLOW FLOATING BOTTOM PROMPT COMPOSER -->
+  <div class="composer-wrap">
+    <div class="settings-pop hidden" id="settingsPop" style="width:270px;">
+      <div class="set-row">
+        <div class="set-label"><span>上色引擎 (Stage B)</span></div>
+        <select id="painterModeSelect" style="width:100%;background:var(--canvas);border:1px solid var(--stroke);border-radius:8px;padding:6px 8px;color:var(--ink);font-size:11.5px;outline:none;">
+          <option value="auto">Ouranos 3.5 原生构件精装 (推荐 · 规整带楼梯)</option>
+          <option value="mv">多视角精绘 SDXL (2D 贴图映射)</option>
+          <option value="matdit">极速 3D 流匹配 (MatDiT3D)</option>
+        </select>
+      </div>
+      <div class="set-row">
+        <div class="set-label"><span>建筑配色风格 (原生精装)</span></div>
+        <select id="stylePaletteSelect" style="width:100%;background:var(--canvas);border:1px solid var(--stroke);border-radius:8px;padding:6px 8px;color:var(--ink);font-size:11.5px;outline:none;">
+          <option value="qwen_auto">AI 自由原创配色 (Qwen 材质总监 · 推荐)</option>
+          <option value="">自动匹配 14 套经典色板</option>
+          <option value="tang_imperial">唐风红墙黛瓦 (Tang Imperial)</option>
+          <option value="suzhou_jiangnan">江南白墙黛瓦 (Suzhou Jiangnan)</option>
+          <option value="gothic_cathedral">暗黑哥特石砖 (Gothic Cathedral)</option>
+          <option value="european_redbrick">欧洲古典红砖 (Red-Brick Academy)</option>
+          <option value="santorini_mediterranean">圣托里尼蓝白 (Santorini)</option>
+          <option value="alpine_chalet">阿尔卑斯木石 (Alpine Chalet)</option>
+          <option value="sakura_castle">日式樱花天守 (Sakura Castle)</option>
+          <option value="gilded_artdeco">装饰艺术金蓝 (Gilded Art Deco)</option>
+          <option value="classical_marble">希腊古典大理石 (Classical Marble)</option>
+          <option value="desert_mayan_temple">玛雅黄金砂岩 (Mayan Temple)</option>
+          <option value="islamic_turquoise">波斯青铜穹顶 (Islamic Turquoise)</option>
+          <option value="medieval_timber_keep">中世纪石木要塞 (Medieval Keep)</option>
+          <option value="modern_villa">现代极简混凝土玻璃 (Modern Villa)</option>
+          <option value="fantasy_wizard_spire">奇幻暗海晶高塔 (Wizard Spire)</option>
+        </select>
+      </div>
+      <div class="set-row">
+        <div class="set-label"><span>色板上限 (精绘方块种数)</span><span class="mono" id="palVal">14</span></div>
+        <input type="range" id="palSlider" min="8" max="20" step="1" value="14" oninput="document.getElementById('palVal').innerText=this.value" />
+      </div>
+      <div class="set-row">
+        <div class="set-label"><span>CFG (Stage A)</span><span class="mono" id="cfgVal">3.5</span></div>
+        <input type="range" id="cfgSlider" min="1.0" max="7.5" step="0.5" value="3.5" oninput="document.getElementById('cfgVal').innerText=this.value" />
+      </div>
+      <div class="set-row">
+        <div class="set-label"><span>步数 (Stage A)</span><span class="mono" id="stepsVal">40</span></div>
+        <input type="range" id="stepsSlider" min="15" max="70" step="5" value="40" oninput="document.getElementById('stepsVal').innerText=this.value" />
+      </div>
+      <div class="set-row">
+        <div class="set-label"><span>SDEdit 强度</span><span class="mono" id="strVal">0.60</span></div>
+        <input type="range" id="strengthSlider" min="0.15" max="0.95" step="0.05" value="0.60" oninput="document.getElementById('strVal').innerText=this.value" />
+      </div>
+      <div class="set-row" style="display:flex;gap:12px;align-items:center;font-size:11.5px;color:var(--ink-2);">
+        <label style="display:flex;align-items:center;gap:5px;cursor:pointer;">
+          <input type="checkbox" id="chkPolish" checked /> 活世界精修 (#6)
+        </label>
+        <label style="display:flex;align-items:center;gap:5px;cursor:pointer;">
+          <input type="checkbox" id="chkSkirt" /> 360° 地形过渡
+        </label>
+      </div>
+      <div class="set-row" style="border-top:1px solid var(--stroke);padding-top:8px;">
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:11.5px;color:var(--ink);">
+          <input type="checkbox" id="chkRepaintBox" onchange="toggleRepaintBox(this.checked)" /> 局部 3D 重绘盒 (#2)
+        </label>
+        <div id="boxControls" class="hidden" style="margin-top:6px;display:grid;grid-template-columns:1fr 1fr;gap:5px;font-size:10.5px;">
+          <input type="number" id="bx0" value="12" min="0" max="63" onchange="updateRepaintBox()" placeholder="X0" />
+          <input type="number" id="bx1" value="52" min="1" max="64" onchange="updateRepaintBox()" placeholder="X1" />
+          <input type="number" id="by0" value="0" min="0" max="63" onchange="updateRepaintBox()" placeholder="Y0" />
+          <input type="number" id="by1" value="32" min="1" max="64" onchange="updateRepaintBox()" placeholder="Y1" />
+          <input type="number" id="bz0" value="12" min="0" max="63" onchange="updateRepaintBox()" placeholder="Z0" />
+          <input type="number" id="bz1" value="52" min="1" max="64" onchange="updateRepaintBox()" placeholder="Z1" />
+        </div>
+      </div>
+      <div class="set-row">
+        <div class="set-label"><span>实景地图 OSM (#7 可选)</span></div>
+        <input type="text" id="osmInput" placeholder="例: Forbidden City Beijing" style="width:100%;background:var(--canvas);border:1px solid var(--stroke);border-radius:8px;padding:5px 8px;color:var(--ink);font-size:11.5px;outline:none;" />
+      </div>
+      <div class="set-row">
+        <div class="set-label"><span>Seed (-1 随机)</span></div>
+        <input type="number" id="seedInput" value="-1" />
+      </div>
+    </div>
+
+    <div class="composer">
+      <div class="attachments hidden" id="attBar"></div>
+
+      <textarea
+        id="promptInput"
+        class="prompt-input"
+        rows="1"
+        placeholder="描述建筑，或拖入图片/视频/3D白模..."
+        oninput="autoGrow(this)"
+        onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault();runGenerate();}"
+      ></textarea>
+
+      <div class="composer-bar">
+        <div class="bar-left">
+          <button class="tool-pill" onclick="document.getElementById('imgFile').click()">+ 图/视频</button>
+          <input type="file" id="imgFile" accept="image/*,.mp4,.mov,.webm,.mkv,.gif" class="hidden" onchange="handleMediaSelect(this)" />
+
+          <button class="tool-pill" onclick="document.getElementById('initFile').click()">+ 粗胚/3D</button>
+          <input type="file" id="initFile" accept=".schem,.litematic,.schematic,.obj,.glb,.gltf,.stl" class="hidden" onchange="handleInitSelect(this)" />
+
+          <button class="tool-pill" id="btnWebSearch" onclick="toggleWebSearch()" title="联网搜索真实建筑参考图 (#7)">🌐 联网</button>
+
+          <select id="ckptSelect" class="tool-pill"></select>
+
+          <select id="tilesSelect" class="tool-pill">
+            <option value="1x1">1×1</option>
+            <option value="2x2">2×2</option>
+            <option value="3x3">3×3</option>
+          </select>
+
+          <button class="tool-pill" id="btnSettings" onclick="toggleSettings()">参数</button>
+        </div>
+
+        <button class="send-btn" id="btnGen" onclick="runGenerate()" title="生成">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M12 19V5M12 5L6 11M12 5L18 11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const canvas = document.getElementById('canvas3d');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.08;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x08090a);
+const camera = new THREE.PerspectiveCamera(38, 1, 0.5, 1400);
+camera.position.set(88, 66, 88);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.075;
+controls.autoRotate = false;
+controls.autoRotateSpeed = 1.1;
+
+scene.add(new THREE.HemisphereLight(0xf1f5f9, 0x262320, 0.92));
+const key = new THREE.DirectionalLight(0xfffaf0, 1.32);
+key.position.set(85, 145, 65);
+scene.add(key);
+const fill = new THREE.DirectionalLight(0xc2d5e8, 0.4);
+fill.position.set(-75, 55, -85);
+scene.add(fill);
+
+let gridHelper = new THREE.GridHelper(64, 16, 0x22252a, 0x141619);
+scene.add(gridHelper);
+
+let voxelMesh = null;
+let repaintBoxMesh = null;
+let curData = null;
+let curShape = [64, 64, 64];
+const boxGeo = new THREE.BoxGeometry(1, 1, 1);
+const boxMat = new THREE.MeshLambertMaterial({ color: 0xffffff });
+const dummy = new THREE.Object3D();
+const tmpCol = new THREE.Color();
+
+window.setRepaintBoxVisual = function(enabled, bounds) {
+  if (repaintBoxMesh) {
+    scene.remove(repaintBoxMesh);
+    repaintBoxMesh.geometry.dispose();
+    repaintBoxMesh = null;
+  }
+  if (!enabled || !bounds) return;
+  const [x0, y0, z0, x1, y1, z1] = bounds;
+  const dx = Math.max(1, x1 - x0), dy = Math.max(1, y1 - y0), dz = Math.max(1, z1 - z0);
+  const [sx, , sz] = curShape;
+  const geo = new THREE.BoxGeometry(dx, dy, dz);
+  const mat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.85 });
+  repaintBoxMesh = new THREE.Mesh(geo, mat);
+  repaintBoxMesh.position.set((x0 + x1) / 2 - sx / 2, (y0 + y1) / 2, (z0 + z1) / 2 - sz / 2);
+  scene.add(repaintBoxMesh);
+};
+
+function resize() {
+  const w = window.innerWidth, h = window.innerHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / Math.max(h, 1);
+  camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resize);
+resize();
+
+function renderVoxels(data, maxY) {
+  if (voxelMesh) {
+    scene.remove(voxelMesh);
+    voxelMesh.dispose();
+    voxelMesh = null;
+  }
+  const arr = data.voxels || [];
+  if (arr.length === 0) return;
+
+  const [sx, , sz] = data.shape;
+  const cx = sx / 2, cz = sz / 2;
+
+  let count = 0;
+  for (let i = 0; i < arr.length; i += 6) {
+    if (arr[i + 1] < maxY) count++;
+  }
+  if (count === 0) return;
+
+  voxelMesh = new THREE.InstancedMesh(boxGeo, boxMat, count);
+  let idx = 0;
+  for (let i = 0; i < arr.length; i += 6) {
+    const y = arr[i + 1];
+    if (y >= maxY) continue;
+    dummy.position.set(arr[i] - cx + 0.5, y + 0.5, arr[i + 2] - cz + 0.5);
+    dummy.updateMatrix();
+    voxelMesh.setMatrixAt(idx, dummy.matrix);
+    tmpCol.setRGB(arr[i + 3] / 255, arr[i + 4] / 255, arr[i + 5] / 255);
+    voxelMesh.setColorAt(idx, tmpCol);
+    idx++;
+  }
+  voxelMesh.instanceMatrix.needsUpdate = true;
+  if (voxelMesh.instanceColor) voxelMesh.instanceColor.needsUpdate = true;
+  scene.add(voxelMesh);
+}
+
+window.loadVoxelPayload = function(data, displayTitle) {
+  curData = data;
+  curShape = data.shape || [64, 64, 64];
+  const [sx, sy, sz] = curShape;
+
+  scene.remove(gridHelper);
+  const gsize = Math.max(sx, sz, 64);
+  gridHelper = new THREE.GridHelper(gsize, Math.max(8, Math.round(gsize / 4)), 0x24272d, 0x15171a);
+  scene.add(gridHelper);
+
+  const slider = document.getElementById('sliceSlider');
+  slider.max = sy;
+  slider.value = sy;
+  document.getElementById('sliceVal').innerText = `${sy}/${sy}`;
+
+  renderVoxels(data, sy);
+
+  document.getElementById('infoTitle').innerText = displayTitle || data.filename || '3D';
+  const extra = data.elapsed_sec ? ` · ${data.elapsed_sec}s` : '';
+  document.getElementById('infoMeta').innerText = `${sx}×${sy}×${sz} · ${data.total_solid.toLocaleString()}${extra}`;
+
+  const dl = document.getElementById('btnDownload');
+  if (data.download_url) {
+    dl.href = data.download_url;
+    dl.classList.remove('hidden');
+  } else {
+    dl.classList.add('hidden');
+  }
+
+  const pal = document.getElementById('palGrid');
+  pal.innerHTML = (data.top_blocks || []).slice(0, 6).map(b =>
+    `<div class="pal-row">
+      <span class="pal-left"><span class="sw" style="background:rgb(${b.rgb.join(',')})"></span>${b.name}</span>
+      <span class="mono" style="font-size:10px;color:var(--ink-3);">${b.pct}%</span>
+    </div>`
+  ).join('');
+
+  window.setCam('iso');
+};
+
+window.applySlice = function(val) {
+  if (!curData) return;
+  const v = parseInt(val, 10);
+  document.getElementById('sliceVal').innerText = `${v}/${curShape[1]}`;
+  renderVoxels(curData, v);
+};
+
+window.setCam = function(mode) {
+  const span = Math.max(curShape[0], curShape[1], curShape[2], 48);
+  const cy = curShape[1] * 0.34;
+  controls.target.set(0, cy, 0);
+  if (mode === 'top') {
+    camera.position.set(0.01, span * 1.75, 0.01);
+  } else if (mode === 'front') {
+    camera.position.set(0, cy + span * 0.2, span * 1.55);
+  } else {
+    camera.position.set(span * 1.25, cy + span * 0.85, span * 1.25);
+  }
+  controls.update();
+};
+
+window.toggleSpin = function() {
+  controls.autoRotate = !controls.autoRotate;
+  document.getElementById('btnSpin').classList.toggle('on', controls.autoRotate);
+};
+
+function animate() {
+  requestAnimationFrame(animate);
+  controls.update();
+  renderer.render(scene, camera);
+}
+animate();
+</script>
+
+<script>
+let imgB64 = null, imgName = null;
+let videoB64 = null, videoName = null;
+let initSchemB64 = null, initSchemName = null;
+let paintOnlyMode = false;
+let webSearchMode = false;
+let currentSchemPath = null;
+
+function toast(msg, isErr = false) {
+  const t = document.getElementById('toast');
+  t.innerText = msg;
+  t.className = 'toast' + (isErr ? ' error' : '');
+  t.style.display = 'block';
+  clearTimeout(t._tid);
+  t._tid = setTimeout(() => { t.style.display = 'none'; }, isErr ? 5500 : 2400);
+}
+
+function toggleWebSearch() {
+  webSearchMode = !webSearchMode;
+  const b = document.getElementById('btnWebSearch');
+  b.style.background = webSearchMode ? 'var(--white)' : '';
+  b.style.color = webSearchMode ? 'var(--black)' : '';
+}
+
+function togglePaintOnly() {
+  paintOnlyMode = !paintOnlyMode;
+  renderAttachments();
+}
+
+function getRepaintBox() {
+  if (!document.getElementById('chkRepaintBox').checked) return null;
+  return [
+    parseInt(document.getElementById('bx0').value, 10) || 0,
+    parseInt(document.getElementById('by0').value, 10) || 0,
+    parseInt(document.getElementById('bz0').value, 10) || 0,
+    parseInt(document.getElementById('bx1').value, 10) || 64,
+    parseInt(document.getElementById('by1').value, 10) || 64,
+    parseInt(document.getElementById('bz1').value, 10) || 64,
+  ];
+}
+
+function toggleRepaintBox(on) {
+  document.getElementById('boxControls').classList.toggle('hidden', !on);
+  window.setRepaintBoxVisual(on, on ? getRepaintBox() : null);
+}
+
+function updateRepaintBox() {
+  window.setRepaintBoxVisual(true, getRepaintBox());
+}
+
+function autoGrow(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+}
+
+function toggleDrawer() {
+  const d = document.getElementById('drawer');
+  const closed = d.classList.toggle('closed');
+  document.getElementById('btnDrawer').classList.toggle('active', !closed);
+}
+
+function toggleSlicePop() {
+  const p = document.getElementById('slicePop');
+  const hidden = p.classList.toggle('hidden');
+  document.getElementById('btnSliceToggle').classList.toggle('on', !hidden);
+}
+
+function toggleSettings() {
+  document.getElementById('settingsPop').classList.toggle('hidden');
+}
+
+function renderAttachments() {
+  const bar = document.getElementById('attBar');
+  const parts = [];
+  if (imgB64) {
+    parts.push(`<span class="att-chip"><img class="att-thumb" src="${imgB64}" /><span>${imgName}</span><button class="att-rm" onclick="clearMedia()">×</button></span>`);
+  }
+  if (videoB64) {
+    parts.push(`<span class="att-chip"><span>🎬 ${videoName}</span><button class="att-rm" onclick="clearMedia()">×</button></span>`);
+  }
+  if (initSchemB64) {
+    const modeLabel = paintOnlyMode ? '仅上色' : 'SDEdit';
+    parts.push(`<span class="att-chip"><span>🧊 ${initSchemName}</span><button class="att-rm" style="color:var(--ok);padding:0 4px;" onclick="togglePaintOnly()" title="切换仅上色 / 几何重塑">[${modeLabel}]</button><button class="att-rm" onclick="clearInit()">×</button></span>`);
+  }
+  bar.innerHTML = parts.join('');
+  bar.classList.toggle('hidden', parts.length === 0);
+}
+
+function readB64(file, cb) {
+  const r = new FileReader();
+  r.onload = () => cb(r.result);
+  r.readAsDataURL(file);
+}
+
+function handleMediaSelect(inp) {
+  const f = inp.files[0]; if (!f) return;
+  const isVid = f.type.startsWith('video/') || /\.(mp4|mov|webm|mkv|avi)$/i.test(f.name);
+  readB64(f, b64 => {
+    if (isVid) {
+      videoB64 = b64; videoName = f.name; imgB64 = null; imgName = null;
+    } else {
+      imgB64 = b64; imgName = f.name; videoB64 = null; videoName = null;
+    }
+    renderAttachments();
+  });
+}
+function clearMedia() { imgB64 = null; imgName = null; videoB64 = null; videoName = null; document.getElementById('imgFile').value = ''; renderAttachments(); }
+
+function handleInitSelect(inp) {
+  const f = inp.files[0]; if (!f) return;
+  readB64(f, b64 => {
+    initSchemB64 = b64; initSchemName = f.name;
+    // Auto-enable 1-click paint-only when uploading external 3D mesh (.obj/.glb/.stl)
+    if (/\.(obj|glb|gltf|stl|ply)$/i.test(f.name)) paintOnlyMode = true;
+    renderAttachments();
+  });
+}
+function clearInit() { initSchemB64 = null; initSchemName = null; paintOnlyMode = false; document.getElementById('initFile').value = ''; renderAttachments(); }
+
+async function handleInspectUpload(inp) {
+  const f = inp.files[0]; if (!f) return;
+  readB64(f, async b64 => {
+    const res = await fetch('/api/upload_inspect', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ file_b64: b64, filename: f.name }),
+    });
+    const data = await res.json();
+    if (data.error) return toast(data.error, true);
+    window.loadVoxelPayload(data, f.name);
+  });
+}
+
+async function inspectPath(path, displayLabel, el) {
+  document.querySelectorAll('.asset-item').forEach(x => x.classList.remove('active'));
+  if (el) el.classList.add('active');
+  const res = await fetch('/api/inspect?path=' + encodeURIComponent(path));
+  const data = await res.json();
+  if (data.error) return toast(data.error, true);
+  currentSchemPath = data.path || path;
+  window.loadVoxelPayload(data, displayLabel);
+}
+
+async function runGenerate() {
+  document.getElementById('settingsPop').classList.add('hidden');
+  const btn = document.getElementById('btnGen');
+  btn.disabled = true;
+  try {
+    let seed = parseInt(document.getElementById('seedInput').value, 10);
+    if (isNaN(seed) || seed < 0) seed = Math.floor(Math.random() * 999999);
+    const body = {
+      dit_ckpt: document.getElementById('ckptSelect').value,
+      prompt: document.getElementById('promptInput').value,
+      image_b64: imgB64,
+      video_b64: videoB64,
+      video_name: videoName,
+      init_schem_b64: initSchemB64,
+      init_schem_name: initSchemName,
+      current_schem_path: currentSchemPath,
+      paint_only: paintOnlyMode,
+      repaint_box: getRepaintBox(),
+      web_search: webSearchMode,
+      osm_place: (document.getElementById('osmInput').value || '').trim(),
+      polish: document.getElementById('chkPolish').checked,
+      skirt_blend: document.getElementById('chkSkirt').checked,
+      painter_mode: document.getElementById('painterModeSelect').value,
+      style_palette: document.getElementById('stylePaletteSelect').value,
+      max_palette: parseInt(document.getElementById('palSlider').value, 10),
+      strength: parseFloat(document.getElementById('strengthSlider').value),
+      tiles: document.getElementById('tilesSelect').value,
+      cfg: parseFloat(document.getElementById('cfgSlider').value),
+      steps: parseInt(document.getElementById('stepsSlider').value, 10),
+      seed: seed,
+    };
+    toast(webSearchMode ? '联网参考 + Ouranos 3.0 生成中...' : 'Ouranos 3.0 生成中...');
+    const res = await fetch('/api/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    const data = await res.json();
+    if (data.verification_required) {
+      toast(data.error || '目标网站需要人工完成验证码，请在浏览器验证后重试', true);
+      if (data.verification_url) window.open(data.verification_url, '_blank');
+      return;
+    }
+    if (data.error) return toast(data.error, true);
+    currentSchemPath = data.path || currentSchemPath;
+    window.loadVoxelPayload(data, data.filename);
+    toast(`完成 · ${data.elapsed_sec}s`);
+    refreshStatus();
+  } catch (e) {
+    toast(e.message, true);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function refreshStatus() {
+  try {
+    const res = await fetch('/api/status');
+    const st = await res.json();
+    const g = st.gpu;
+    const shortName = (g.name || 'GPU').replace('NVIDIA GeForce ', '');
+    document.getElementById('gpuDot').className = 'gpu-dot' + (g.training_busy ? ' busy' : '');
+    document.getElementById('gpuText').innerText = g.total_mb
+      ? `${shortName} ${(g.used_mb/1024).toFixed(1)}/${(g.total_mb/1024).toFixed(0)}G`
+      : shortName;
+
+    const sel = document.getElementById('ckptSelect');
+    const prev = sel.value;
+    sel.innerHTML = (st.checkpoints || []).map(c =>
+      `<option value="${c.path}">${c.name}</option>`
+    ).join('') || '<option value="">Ouranos 2.0</option>';
+    if (prev && [...sel.options].some(o => o.value === prev)) sel.value = prev;
+
+    const gal = document.getElementById('galleryList');
+    const items = st.gallery || [];
+    const grouped = {};
+    for (const it of items) (grouped[it.group] = grouped[it.group] || []).push(it);
+    let html = '';
+    for (const [grp, list] of Object.entries(grouped)) {
+      html += `<div class="grp-label"><span>${grp}</span><span>${list.length}</span></div>`;
+      for (const it of list) {
+        const jp = JSON.stringify(it.path).replace(/"/g, '&quot;');
+        const jl = JSON.stringify(it.label).replace(/"/g, '&quot;');
+        html += `<div class="asset-item" onclick="inspectPath(${jp}, ${jl}, this)">
+          <span class="t">${it.title}</span>
+          <span class="s">${it.size_kb}K</span>
+        </div>`;
+      }
+    }
+    gal.innerHTML = html;
+    if (!window._autoLoaded && items.length > 0) {
+      window._autoLoaded = true;
+      inspectPath(items[0].path, items[0].label, gal.querySelector('.asset-item'));
+    }
+  } catch (e) {}
+}
+
+// Click outside settings popover closes it cleanly
+document.addEventListener('click', e => {
+  const pop = document.getElementById('settingsPop');
+  const btn = document.getElementById('btnSettings');
+  if (!pop.classList.contains('hidden') && !pop.contains(e.target) && !btn.contains(e.target)) {
+    pop.classList.add('hidden');
+  }
+});
+
+const dz = document.getElementById('inspectDrop');
+dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag'); });
+dz.addEventListener('dragleave', () => dz.classList.remove('drag'));
+dz.addEventListener('drop', e => {
+  e.preventDefault(); dz.classList.remove('drag');
+  if (e.dataTransfer.files.length) {
+    document.getElementById('inspectFile').files = e.dataTransfer.files;
+    handleInspectUpload(document.getElementById('inspectFile'));
+  }
+});
+
+refreshStatus();
+setInterval(refreshStatus, 15000);
+</script>
+</body>
+</html>

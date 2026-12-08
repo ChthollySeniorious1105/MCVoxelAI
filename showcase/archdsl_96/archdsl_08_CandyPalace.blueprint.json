@@ -1,0 +1,192 @@
+{
+  "slug": "08_CandyPalace",
+  "title": "奶油粉薄荷绿童话旋转尖塔糖果城堡",
+  "size": [
+    96,
+    96,
+    96
+  ],
+  "palette": {
+    "ground": "grass_block",
+    "ground_alt": "moss_block",
+    "path": "smooth_quartz",
+    "cliff": "calcite",
+    "cliff_alt": "white_concrete",
+    "foundation": "white_concrete",
+    "foundation_alt": "calcite",
+    "wall": "pink_concrete",
+    "wall_alt": "pink_terracotta",
+    "wall_sec": "white_concrete",
+    "pillar": "quartz_pillar",
+    "trim": "white_concrete",
+    "roof": "oxidized_copper",
+    "roof_ridge": "white_concrete",
+    "window": "light_blue_stained_glass",
+    "accent": "gold_block",
+    "glow": "ochre_froglight",
+    "lantern": "lantern",
+    "fence": "birch_fence",
+    "foliage": "cherry_leaves",
+    "log": "cherry_log",
+    "water": "water"
+  },
+  "ops": [
+    {
+      "op": "terrain_hill",
+      "cx": 48,
+      "cz": 48,
+      "rx": 38,
+      "rz": 36,
+      "base_y": 0,
+      "height": 4,
+      "flat_top_ratio": 0.72,
+      "flowers": true
+    },
+    {
+      "op": "plinth",
+      "cx": 48,
+      "y": 4,
+      "cz": 48,
+      "w": 46,
+      "d": 38,
+      "h": 3,
+      "block": "white_concrete",
+      "top": "smooth_quartz",
+      "stair_apron": true,
+      "balustrade": true,
+      "fence": "birch_fence"
+    },
+    {
+      "op": "hall_box",
+      "cx": 48,
+      "y": 7,
+      "cz": 46,
+      "w": 26,
+      "h": 15,
+      "d": 18,
+      "floors": 2,
+      "style": "classic",
+      "door_side": "south",
+      "arch_door": "pointed"
+    },
+    {
+      "op": "roof_hip",
+      "cx": 48,
+      "y": 22,
+      "cz": 46,
+      "w": 26,
+      "d": 18,
+      "overhang": 2,
+      "max_h": 7,
+      "roof": "oxidized_copper",
+      "ridge": "white_concrete"
+    },
+    {
+      "op": "cyl_tower",
+      "cx": 48,
+      "y": 24,
+      "cz": 44,
+      "r_bottom": 6.5,
+      "r_top": 5.8,
+      "h": 22,
+      "ribs": 8,
+      "balcony_y": 44,
+      "wall": "white_concrete",
+      "pillar": "pink_concrete"
+    },
+    {
+      "op": "roof_spire",
+      "cx": 48,
+      "y": 46,
+      "cz": 44,
+      "r": 6.6,
+      "h": 24,
+      "shape": "spiral",
+      "roof": "oxidized_copper",
+      "trim": "pink_concrete",
+      "finial_h": 6
+    },
+    {
+      "op": "cyl_tower",
+      "cx": 32,
+      "y": 7,
+      "cz": 52,
+      "r_bottom": 5.0,
+      "r_top": 4.6,
+      "h": 26,
+      "ribs": 4,
+      "balcony_y": 31,
+      "wall": "pink_concrete",
+      "pillar": "quartz_pillar"
+    },
+    {
+      "op": "roof_spire",
+      "cx": 32,
+      "y": 33,
+      "cz": 52,
+      "r": 5.4,
+      "h": 18,
+      "shape": "spiral",
+      "roof": "oxidized_copper",
+      "trim": "white_concrete",
+      "finial_h": 5
+    },
+    {
+      "op": "cyl_tower",
+      "cx": 64,
+      "y": 7,
+      "cz": 42,
+      "r_bottom": 5.5,
+      "r_top": 5.0,
+      "h": 31,
+      "ribs": 4,
+      "balcony_y": 36,
+      "wall": "pink_concrete",
+      "pillar": "quartz_pillar"
+    },
+    {
+      "op": "roof_spire",
+      "cx": 64,
+      "y": 38,
+      "cz": 42,
+      "r": 5.8,
+      "h": 20,
+      "shape": "curved",
+      "roof": "prismarine_bricks",
+      "trim": "gold_block",
+      "finial_h": 5
+    },
+    {
+      "op": "garden_path",
+      "x1": 48,
+      "z1": 82,
+      "x2": 48,
+      "z2": 62,
+      "width": 4,
+      "block": "smooth_quartz",
+      "alt": "pink_concrete",
+      "lamps": true
+    },
+    {
+      "op": "tree",
+      "x": 22,
+      "z": 66,
+      "h": 11,
+      "kind": "cherry"
+    },
+    {
+      "op": "tree",
+      "x": 74,
+      "z": 64,
+      "h": 12,
+      "kind": "cherry"
+    },
+    {
+      "op": "tree",
+      "x": 24,
+      "z": 32,
+      "h": 10,
+      "kind": "cherry"
+    }
+  ]
+}

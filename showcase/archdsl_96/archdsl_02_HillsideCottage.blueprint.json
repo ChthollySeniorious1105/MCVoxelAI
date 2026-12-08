@@ -1,0 +1,179 @@
+{
+  "slug": "02_HillsideCottage",
+  "title": "绿色草丘圆门童话木屋",
+  "size": [
+    96,
+    96,
+    96
+  ],
+  "palette": {
+    "ground": "grass_block",
+    "ground_alt": "moss_block",
+    "path": "cobblestone",
+    "cliff": "stone",
+    "cliff_alt": "mossy_cobblestone",
+    "foundation": "mossy_stone_bricks",
+    "foundation_alt": "cobblestone",
+    "wall": "oak_planks",
+    "wall_alt": "stripped_oak_log",
+    "wall_sec": "birch_planks",
+    "pillar": "spruce_log",
+    "trim": "spruce_planks",
+    "roof": "moss_block",
+    "roof_ridge": "grass_block",
+    "window": "yellow_stained_glass",
+    "accent": "stripped_spruce_log",
+    "glow": "shroomlight",
+    "lantern": "lantern",
+    "fence": "oak_fence",
+    "foliage": "oak_leaves",
+    "log": "oak_log",
+    "water": "water"
+  },
+  "ops": [
+    {
+      "op": "terrain_hill",
+      "cx": 48,
+      "cz": 44,
+      "rx": 36,
+      "rz": 34,
+      "base_y": 0,
+      "height": 5,
+      "flat_top_ratio": 0.65,
+      "flowers": true
+    },
+    {
+      "op": "terrain_hill",
+      "cx": 48,
+      "cz": 38,
+      "rx": 24,
+      "rz": 18,
+      "base_y": 4,
+      "height": 15,
+      "flat_top_ratio": 0.35,
+      "flowers": true
+    },
+    {
+      "op": "hall_box",
+      "cx": 48,
+      "y": 5,
+      "cz": 52,
+      "w": 22,
+      "h": 10,
+      "d": 14,
+      "floors": 1,
+      "style": "timber_frame",
+      "door_side": "south",
+      "arch_door": "round",
+      "door_block": "green_terracotta",
+      "door_frame": "stripped_oak_log",
+      "window": "yellow_stained_glass"
+    },
+    {
+      "op": "hall_box",
+      "cx": 33,
+      "y": 5,
+      "cz": 54,
+      "w": 12,
+      "h": 8,
+      "d": 11,
+      "floors": 1,
+      "style": "timber_frame",
+      "door_side": "none",
+      "window": "yellow_stained_glass"
+    },
+    {
+      "op": "roof_mound",
+      "cx": 48,
+      "y": 14,
+      "cz": 50,
+      "rx": 14.5,
+      "rz": 11.5,
+      "h": 9
+    },
+    {
+      "op": "roof_mound",
+      "cx": 33,
+      "y": 12,
+      "cz": 54,
+      "rx": 8.5,
+      "rz": 8.0,
+      "h": 6
+    },
+    {
+      "op": "chimney",
+      "cx": 54,
+      "y": 19,
+      "cz": 45,
+      "h": 9,
+      "r": 1,
+      "block": "bricks",
+      "smoke": true
+    },
+    {
+      "op": "chimney",
+      "cx": 33,
+      "y": 16,
+      "cz": 51,
+      "h": 7,
+      "r": 1,
+      "block": "cobblestone",
+      "smoke": true
+    },
+    {
+      "op": "courtyard_wall",
+      "cx": 48,
+      "y": 5,
+      "cz": 64,
+      "w": 36,
+      "d": 22,
+      "h": 3,
+      "wall": "cobblestone",
+      "cap": "mossy_cobblestone",
+      "pillar": "mossy_stone_bricks",
+      "gate_side": "south"
+    },
+    {
+      "op": "water_basin",
+      "cx": 62,
+      "cz": 66,
+      "w": 11,
+      "d": 9,
+      "y": 3,
+      "depth": 3,
+      "shape": "organic",
+      "rim": "mossy_cobblestone",
+      "bed": "sand"
+    },
+    {
+      "op": "garden_path",
+      "x1": 48,
+      "z1": 80,
+      "x2": 48,
+      "z2": 56,
+      "width": 3,
+      "lamps": true
+    },
+    {
+      "op": "tree",
+      "x": 46,
+      "z": 31,
+      "h": 12,
+      "kind": "oak"
+    },
+    {
+      "op": "tree",
+      "x": 26,
+      "z": 66,
+      "h": 9,
+      "kind": "cherry"
+    },
+    {
+      "op": "tree",
+      "x": 70,
+      "z": 58,
+      "h": 10,
+      "kind": "oak"
+    }
+  ]
+}

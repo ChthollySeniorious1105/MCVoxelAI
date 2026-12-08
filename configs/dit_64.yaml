@@ -1,0 +1,20 @@
+# Stage 2: 3D Latent Rectified-Flow Diffusion Transformer (VoxelDiT3D)
+# Operates on 16^3 x 16 Stage 1 VAE latents -> patch_size=2 -> 8^3 = 512 tokens
+presets:
+  S: { hidden_dim: 512,  depth: 12, num_heads: 8  }   # ~45M params (fast 5090 test)
+  B: { hidden_dim: 768,  depth: 16, num_heads: 12 }   # ~135M params (5090 / A100 sweet spot)
+  L: { hidden_dim: 1024, depth: 24, num_heads: 16 }   # ~340M params (Colab H100 80GB full pretrain)
+
+training:
+  # Single 24-32GB GPU: preset=B, batch_size=32, grad_accum=2
+  # Single 80GB GPU:    preset=L, batch_size=64, grad_accum=2, --compile
+  steps: 120000
+  lr: 2.0e-4
+  min_lr: 1.0e-5
+  warmup_steps: 1000
+  ema_decay: 0.9995
+  cfg_drop_prob: 0.15
+  inpainting_mix:
+    unconditional_gen: 0.65
+    lateral_outpaint: 0.20
+    floor_to_building: 0.15

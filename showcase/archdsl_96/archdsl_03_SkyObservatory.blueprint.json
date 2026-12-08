@@ -1,0 +1,187 @@
+{
+  "slug": "03_SkyObservatory",
+  "title": "悬浮天空岛白色大理石水晶天文观测塔",
+  "size": [
+    96,
+    96,
+    96
+  ],
+  "palette": {
+    "ground": "grass_block",
+    "ground_alt": "moss_block",
+    "path": "smooth_quartz",
+    "cliff": "stone",
+    "cliff_alt": "calcite",
+    "foundation": "quartz_bricks",
+    "foundation_alt": "smooth_quartz",
+    "wall": "smooth_quartz",
+    "wall_alt": "calcite",
+    "wall_sec": "white_concrete",
+    "pillar": "quartz_pillar",
+    "trim": "smooth_quartz",
+    "roof": "prismarine_bricks",
+    "roof_ridge": "gold_block",
+    "window": "cyan_stained_glass",
+    "accent": "gold_block",
+    "glow": "sea_lantern",
+    "lantern": "sea_lantern",
+    "fence": "quartz_pillar",
+    "foliage": "cherry_leaves",
+    "log": "birch_log",
+    "water": "water"
+  },
+  "ops": [
+    {
+      "op": "cliff_island",
+      "cx": 42,
+      "cz": 46,
+      "top_y": 30,
+      "rx": 22,
+      "rz": 21,
+      "depth": 24,
+      "crystals": true,
+      "crystal": "amethyst_block"
+    },
+    {
+      "op": "cliff_island",
+      "cx": 76,
+      "cz": 52,
+      "top_y": 28,
+      "rx": 11,
+      "rz": 11,
+      "depth": 15,
+      "crystals": true,
+      "crystal": "sea_lantern"
+    },
+    {
+      "op": "plinth",
+      "cx": 42,
+      "y": 30,
+      "cz": 44,
+      "w": 24,
+      "d": 24,
+      "h": 4,
+      "stair_apron": true,
+      "balustrade": true,
+      "fence": "diorite_wall"
+    },
+    {
+      "op": "cyl_tower",
+      "cx": 42,
+      "y": 34,
+      "cz": 44,
+      "r_bottom": 9.5,
+      "r_top": 8.8,
+      "h": 24,
+      "sides": 0,
+      "ribs": 8,
+      "balcony_y": 56,
+      "fence": "diorite_wall",
+      "wall": "smooth_quartz",
+      "pillar": "quartz_pillar"
+    },
+    {
+      "op": "roof_dome",
+      "cx": 42,
+      "y": 58,
+      "cz": 44,
+      "r": 9.0,
+      "h": 11.0,
+      "shape": "observatory_slit",
+      "roof": "prismarine_bricks",
+      "rib": "gold_block",
+      "telescope": "gold_block"
+    },
+    {
+      "op": "arch_bridge",
+      "x1": 56,
+      "y1": 31,
+      "z1": 48,
+      "x2": 72,
+      "y2": 29,
+      "z2": 52,
+      "width": 5,
+      "style": "stone_arch",
+      "arch_rise": 4.0,
+      "wall": "smooth_quartz",
+      "deck": "quartz_bricks",
+      "rail": "diorite_wall",
+      "glow": "sea_lantern"
+    },
+    {
+      "op": "colonnade",
+      "cx": 76,
+      "y": 29,
+      "cz": 52,
+      "w": 10,
+      "d": 10,
+      "h": 7,
+      "spacing": 4
+    },
+    {
+      "op": "roof_dome",
+      "cx": 76,
+      "y": 36,
+      "cz": 52,
+      "r": 5.5,
+      "h": 6.0,
+      "shape": "hemisphere",
+      "roof": "prismarine_bricks",
+      "rib": "gold_block",
+      "finial": "sea_lantern",
+      "finial_h": 4
+    },
+    {
+      "op": "waterfall",
+      "x": 38,
+      "y_top": 30,
+      "y_bot": 2,
+      "z": 64,
+      "width": 4,
+      "facing": "south"
+    },
+    {
+      "op": "crystal_spire",
+      "cx": 26,
+      "y": 31,
+      "cz": 38,
+      "h": 12,
+      "r": 2.6,
+      "tilt_x": -0.22,
+      "block": "amethyst_block"
+    },
+    {
+      "op": "crystal_spire",
+      "cx": 29,
+      "y": 31,
+      "cz": 56,
+      "h": 9,
+      "r": 2.0,
+      "tilt_z": 0.2,
+      "block": "cyan_stained_glass"
+    },
+    {
+      "op": "voxel_ring",
+      "cx": 42,
+      "cy": 46,
+      "cz": 44,
+      "r": 14.5,
+      "thickness": 1.4,
+      "block": "gold_block"
+    },
+    {
+      "op": "tree",
+      "x": 54,
+      "z": 34,
+      "h": 9,
+      "kind": "cherry"
+    },
+    {
+      "op": "tree",
+      "x": 28,
+      "z": 48,
+      "h": 8,
+      "kind": "cherry"
+    }
+  ]
+}
