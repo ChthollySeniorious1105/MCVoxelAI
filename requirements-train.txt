@@ -1,0 +1,14 @@
+# Full GPU training & neural inference stack (PyTorch, Transformers, Hugging Face)
+-r requirements-core.txt
+torch>=2.5.0
+torchvision>=0.20.0
+tqdm>=4.66.0
+einops>=0.8.0
+safetensors>=0.4.5
+huggingface_hub>=0.26.0
+pyarrow>=17.0.0
+matplotlib>=3.9.0
+pyyaml>=6.0.0
+transformers>=4.49.0
+sentencepiece>=0.2.0
+protobuf>=4.25.0

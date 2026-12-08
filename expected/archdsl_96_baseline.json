@@ -1,0 +1,162 @@
+[
+  {
+    "slug": "01_Lighthouse",
+    "shape": [
+      96,
+      96,
+      96
+    ],
+    "total_solid": 39655,
+    "unique_blocks": 39,
+    "stairs_slabs_count": 477,
+    "bbox": [
+      85,
+      75,
+      77
+    ],
+    "clipped_voxels": 0,
+    "warnings_count": 0,
+    "blocks_sha256": "a34a1de16f7943c0f1248d6ab5d5d2b8771464f054d68a077516419d9c98c99d",
+    "states_sha256": "03861ab099c11544f81300755a0a0a96a8836cf4d6de0012abe8f27332186c19"
+  },
+  {
+    "slug": "02_HillsideCottage",
+    "shape": [
+      96,
+      96,
+      96
+    ],
+    "total_solid": 30123,
+    "unique_blocks": 30,
+    "stairs_slabs_count": 60,
+    "bbox": [
+      74,
+      36,
+      72
+    ],
+    "clipped_voxels": 0,
+    "warnings_count": 0,
+    "blocks_sha256": "46b66a9f9aaa8cd24c1d9c7f3a2137d2baac0fae810eba1a3d75102dc2279fed",
+    "states_sha256": "88fdb34d170fc3827beb9b74875fe392f017eb0cb1d01b9280c3fb997ae6f759"
+  },
+  {
+    "slug": "03_SkyObservatory",
+    "shape": [
+      96,
+      96,
+      96
+    ],
+    "total_solid": 28508,
+    "unique_blocks": 19,
+    "stairs_slabs_count": 0,
+    "bbox": [
+      69,
+      67,
+      49
+    ],
+    "clipped_voxels": 0,
+    "warnings_count": 0,
+    "blocks_sha256": "0762f5a4a10af01d5c07a2c826f52754116875c32242312d0059151914afa38a",
+    "states_sha256": "fa689781cb19b89085d245d4cf74333a4e1ea8d4f26fe4b2e13d3665a12dcbf0"
+  },
+  {
+    "slug": "04_CyberTower",
+    "shape": [
+      96,
+      104,
+      96
+    ],
+    "total_solid": 31441,
+    "unique_blocks": 17,
+    "stairs_slabs_count": 2112,
+    "bbox": [
+      78,
+      98,
+      58
+    ],
+    "clipped_voxels": 0,
+    "warnings_count": 0,
+    "blocks_sha256": "b2d337bab4c58f7741e152b7ef889d82b2eb405da389cf0e559177553dac9671",
+    "states_sha256": "4d90f0a5d7eefc90f44a516f960cab702337bfbbaf7f64e8f9071e170a23d2b5"
+  },
+  {
+    "slug": "05_EastModMuseum",
+    "shape": [
+      96,
+      96,
+      96
+    ],
+    "total_solid": 29151,
+    "unique_blocks": 25,
+    "stairs_slabs_count": 2095,
+    "bbox": [
+      76,
+      45,
+      64
+    ],
+    "clipped_voxels": 0,
+    "warnings_count": 0,
+    "blocks_sha256": "70605b12f7328d8b05d0c4ef78570cb9c3cd7323a1fe8e326a759dbb06c8e00c",
+    "states_sha256": "d6e86778290af9c9c19cf95844436b1f6dfc21c6bb8b98307b42d35d288013b4"
+  },
+  {
+    "slug": "06_SteamWorkshop",
+    "shape": [
+      96,
+      96,
+      96
+    ],
+    "total_solid": 26325,
+    "unique_blocks": 20,
+    "stairs_slabs_count": 1372,
+    "bbox": [
+      75,
+      68,
+      62
+    ],
+    "clipped_voxels": 0,
+    "warnings_count": 0,
+    "blocks_sha256": "3f3850fb83c174b6a156396b7f7b81b78e68581cc6c4fc3c6a036086941e4d2c",
+    "states_sha256": "33f65d77f4d41c08629be522b5ed68edb7d1d107543baa1ec27ca6a45fc819f6"
+  },
+  {
+    "slug": "07_AtlantisTemple",
+    "shape": [
+      96,
+      96,
+      96
+    ],
+    "total_solid": 43681,
+    "unique_blocks": 11,
+    "stairs_slabs_count": 0,
+    "bbox": [
+      89,
+      51,
+      89
+    ],
+    "clipped_voxels": 0,
+    "warnings_count": 0,
+    "blocks_sha256": "a15e69cdc17352881eb4efb295fdd6202cbb3a0a86a225bc23e84f14006888ce",
+    "states_sha256": "ab7cb5dc6685a9b98fa95f2400bd1d196924bb1161419fac89783c0e1867ccbd"
+  },
+  {
+    "slug": "08_CandyPalace",
+    "shape": [
+      96,
+      96,
+      96
+    ],
+    "total_solid": 32410,
+    "unique_blocks": 24,
+    "stairs_slabs_count": 674,
+    "bbox": [
+      78,
+      76,
+      75
+    ],
+    "clipped_voxels": 0,
+    "warnings_count": 0,
+    "blocks_sha256": "69ab7fa2e36aef967dc17ec070aaae736292826d0e7b6100f0a02c174a88e764",
+    "states_sha256": "0c56df8f0e788b122516cd71bfca826447dd47180e91264b885bf7f1c250d3bf"
+  }
+]

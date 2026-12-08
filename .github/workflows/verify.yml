@@ -1,0 +1,20 @@
+name: Core CPU Baseline Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install lightweight core dependencies (~35 MB)
+        run: pip install -r requirements-core.txt
+      - name: Run deterministic ArchDSL & ArchSynth baseline checks
+        run: python scripts/verify_baseline.py

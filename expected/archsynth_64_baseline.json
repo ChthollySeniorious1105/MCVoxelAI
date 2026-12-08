@@ -1,0 +1,197 @@
+[
+  {
+    "name": "tang_pagoda",
+    "seed": 1001,
+    "shape": [
+      64,
+      64,
+      64
+    ],
+    "total_solid": 19724,
+    "unique_blocks": 14,
+    "non_default_states": 3184,
+    "part_classes": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8
+    ],
+    "blocks_sha256": "4791536bfabc30229adda7ab2214e18fdf3ce9f611b7b7abbd64edb2e8a0ce4c",
+    "states_sha256": "d62334336408c15598e9c13c4b7d3e0553d1ec411b72282e019f829d46dc2181",
+    "parts_sha256": "32447f66ee34bef9004d4f15ff6c3e474a1dc33412dde29667d6e104a11db586"
+  },
+  {
+    "name": "suzhou_courtyard",
+    "seed": 1002,
+    "shape": [
+      64,
+      64,
+      64
+    ],
+    "total_solid": 9286,
+    "unique_blocks": 14,
+    "non_default_states": 1427,
+    "part_classes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "blocks_sha256": "cfa5be91b6a2094852db1a6dbe1d9ecf8198d092b28bef3dbdb82283af6290f2",
+    "states_sha256": "d9aeb41da74807961f39662cad682fc0eb994d240d5b31f3b0f297c4ac061fcd",
+    "parts_sha256": "9f57c65ab8bb8592c2d626adef5598ffd2da79e9cb030f29171657472db7751a"
+  },
+  {
+    "name": "gothic_cathedral",
+    "seed": 1003,
+    "shape": [
+      64,
+      64,
+      64
+    ],
+    "total_solid": 17292,
+    "unique_blocks": 12,
+    "non_default_states": 2864,
+    "part_classes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "blocks_sha256": "94bb663864521cc177510a1d715c5122c32c468d61fa6c58352ea64d3ea98957",
+    "states_sha256": "7ff834b7e85ecce34bad8f813d65500a2bed41ee612a0dd82c833d59fec2abe0",
+    "parts_sha256": "7ca2dea2b82442e3353bbbb2374f867f8d77326d7219f9934e55b53434e8af4a"
+  },
+  {
+    "name": "santorini_villa",
+    "seed": 1004,
+    "shape": [
+      64,
+      64,
+      64
+    ],
+    "total_solid": 20015,
+    "unique_blocks": 12,
+    "non_default_states": 301,
+    "part_classes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "blocks_sha256": "4bdb753399220589a43893bac4fa2bc6c1f541c68d56252e8feef1df100b8ada",
+    "states_sha256": "9ee50bdee78d26735f42339f27ecd95261d7b0efb53a91b200cfb5ee41a44438",
+    "parts_sha256": "474a754c5a22179237ed83a4cd6b198f0906dad246af61be8ec2ec0ce6800155"
+  },
+  {
+    "name": "alpine_chalet",
+    "seed": 1005,
+    "shape": [
+      64,
+      64,
+      64
+    ],
+    "total_solid": 10753,
+    "unique_blocks": 13,
+    "non_default_states": 1744,
+    "part_classes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "blocks_sha256": "36d77e5232f05af9741a710ae4f13b6d6d140972b1a96b0064ae84acb49714b8",
+    "states_sha256": "85da6cff738185c18d4c7f9ea006bc0068d8d958fcd9da4bf94b37f0332fa414",
+    "parts_sha256": "2a115b134c9c04bf48c30ecf307aa2f95fb8e2314c28c2965c4c5406ef5bb323"
+  },
+  {
+    "name": "sakura_castle",
+    "seed": 1006,
+    "shape": [
+      64,
+      64,
+      64
+    ],
+    "total_solid": 19707,
+    "unique_blocks": 12,
+    "non_default_states": 1775,
+    "part_classes": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8
+    ],
+    "blocks_sha256": "3f6c93600cf3ac6e380f927cedfd2cfdf89b720404b440e8d72b3090fe9ea6b9",
+    "states_sha256": "cb88389b4f0e67b3409b9ffde04250c0720309399801cf2f5baf5b4dbf8ac728",
+    "parts_sha256": "5ab608d4ea7db748794c3419efc50d81aeec6c700c4f29259dd6b443971bfaf3"
+  },
+  {
+    "name": "mayan_pyramid",
+    "seed": 1007,
+    "shape": [
+      64,
+      64,
+      64
+    ],
+    "total_solid": 34351,
+    "unique_blocks": 11,
+    "non_default_states": 1309,
+    "part_classes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "blocks_sha256": "92d4f31ce5bee603e2ee78d6e6260516ff61d441de4a32ba64965800941a4266",
+    "states_sha256": "eefb8f4d2c974f1e871a94d485f43973c86e4a58f91ce5ef22b8ea80fe015c5b",
+    "parts_sha256": "f4bc7487fd424e07448a500532c7828458db700c74748da194a7e9e037c78e74"
+  },
+  {
+    "name": "artdeco_grand_hall",
+    "seed": 1008,
+    "shape": [
+      64,
+      64,
+      64
+    ],
+    "total_solid": 20009,
+    "unique_blocks": 13,
+    "non_default_states": 1445,
+    "part_classes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "blocks_sha256": "2bfdfcb9a5b367818cc78aae36d7241e751b345f9a61ba117e3873e130916410",
+    "states_sha256": "5808ed8c55b5514cd4dcf86ca84e9b10ee0b749c78cd616389597ec4f78834ad",
+    "parts_sha256": "f788e59cc39bb57d2125a75687b23a11c8a8bbfd5de228faa3b2e26ee42caa50"
+  }
+]
