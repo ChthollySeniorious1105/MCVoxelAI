@@ -42,16 +42,18 @@ That conclusion is directly why we built **[Ouranix](https://github.com/Chtholly
 
 ## 60-Second Quick Start (Pure CPU, ~35 MB Install)
 
-No PyTorch, no CUDA, and no checkpoints required to compile blueprints, verify baselines, or inspect 3D `.schem` files:
+No PyTorch, no CUDA, and no checkpoints required to install `mcvoxel`, compile blueprints, run smoke tests, or inspect 3D `.schem` files:
 
 ```bash
-# 1. Install lightweight pure-CPU core (~35 MB: numpy, scipy, nbtlib, pillow, py7zr)
-pip install -r requirements-core.txt
+# 1. Editable install of lightweight pure-CPU core (~35 MB: numpy, scipy, nbtlib, pillow, py7zr)
+pip install -e .
+# (or: pip install -r requirements-core.txt)
 
-# 2. Run bit-exact golden baseline verification (<1s CPU, 0 MB VRAM)
+# 2. Run smoke tests & bit-exact golden baseline checks (~1s CPU, 0 MB VRAM)
+python -m unittest discover -s tests -v    # or: pip install -e ".[dev]" && pytest -v
 python scripts/verify_baseline.py
 
-# 3. Compile a 96^3 ArchDSL JSON blueprint -> Minecraft 1.21+ Sponge v3 .schem + 4-view PNG
+# 3. Compile a 96^3 ArchDSL JSON blueprint -> Minecraft 1.21+ Sponge v3 .schem + 4-view PNG (~0.3s CPU)
 python scripts/ouranos_dsl_cli.py \
   --blueprint showcase/archdsl_96/archdsl_01_Lighthouse.blueprint.json \
   --out studio_outputs/lighthouse.schem
@@ -60,6 +62,10 @@ python scripts/ouranos_dsl_cli.py \
 #    Automatically loads all 16 procedural builds in showcase/
 python studio/server.py
 ```
+
+*Output of step 3 (`archdsl_01_Lighthouse.blueprint.json` → `39,655` blocks, `39` unique block types, `477` directional stairs/slabs, `0` clipped voxels):*
+
+![96³ Coastal Lighthouse 4-View Isometric Output](showcase/archdsl_96/archdsl_01_Lighthouse.png)
 
 ### Optional: BYOK LLM Blueprint Generation
 Set `OURANOS_LLM_API_KEY` (or `DEEPSEEK_API_KEY` / `OPENAI_API_KEY` / `GEMINI_API_KEY` / `DASHSCOPE_API_KEY`) or use local Ollama:
@@ -84,7 +90,7 @@ In addition to `ArchDSL`, `mcvoxel/arch_synth.py` procedurally synthesizes 13 in
 | `mcvoxel/vocab.py`, `legacy_lut.py`, `parsers.py`, `exporter.py`, `mca_writer.py`, `postprocess.py` | 534-block canonical vocab, 48-state geometry codec, 8× dihedral symmetry LUTs, 1.12.2 legacy mapping, `.mca`/`.schem`/`.litematic`/`.nbt` I/O, 4-view renderer & living-world post-processor | Core (`requirements-core.txt`) |
 | `mcvoxel/arch_dsl.py`, `arch_synth.py`, `arch_parts.py`, `arch_llm.py` | 28-primitive 3D ArchDSL compiler, 13-archetype synthetic corpus generator, 9-part semantic compiler & 14 master palettes, BYOK LLM planner + 4-view critic | Core (`requirements-core.txt`) |
 | `studio/server.py`, `studio/index.html` | Zero-dependency Python HTTP + Three.js WebGL 3D `.schem`/`.litematic`/mesh inspector & inference UI (with root-scoped path-traversal guard) | Core (`requirements-core.txt`) |
-| `expected/`, `scripts/verify_baseline.py` | Bit-exact SHA-256 golden baselines for all 8 `96³` ArchDSL + 8 `64³` ArchSynth builds, Sponge v3 `.schem` round-trip check & Studio security check | Core (`requirements-core.txt`) |
+| `expected/`, `tests/test_smoke.py`, `scripts/verify_baseline.py` | Pytest/unittest smoke suite (all 8 `96³` ArchDSL blueprints + Sponge v3 `.schem` round-trip + 8 `64³` ArchSynth archetypes + Studio security) & bit-exact SHA-256 golden baselines | Core (`pip install -e .`) |
 | `mcvoxel/models/` (`vae3d`, `dit3d`, `geovae3d`, `matvae3d`, `painter3d`, `partnet3d`, `macro_blueprint`) | All four generations of PyTorch 3D generative architectures (Masked-Head VAE, Axial-RoPE Rectified-Flow DiT, MaskGIT-3D Painter, PartNet3D, 2.5D Macro DiT) | Train (`requirements-train.txt`) |
 | `mcvoxel/conditioner.py`, `qwen_text.py`, `mv_painter.py`, `mesh_voxelize.py`, `video_to_arch.py`, `web_rag.py` | Frozen DINOv2 + SigLIP2 + Qwen2.5-VL multi-token conditioning, SDXL ControlNet-Depth + OKLab multi-view painter, mesh voxelizer, video keyframe extractor, public Wikipedia/OSM lookup | Train (`requirements-train.txt`) |
 | `scripts/train_*.py`, `encode_*.py`, `extract_*.py`, `build_*.py`, `generate*.py`, `notebooks/` | Complete training, latent pre-encoding, 3D BLAKE2b deduplication, VLM captioning, inference, and Colab H100 notebooks | Train (`requirements-train.txt`) |
@@ -97,7 +103,8 @@ In addition to `ArchDSL`, `mcvoxel/arch_synth.py` procedurally synthesizes 13 in
 
 ```bash
 # Install full PyTorch + Transformers training stack
-pip install -r requirements-train.txt
+pip install -e ".[train]"
+# (or: pip install -r requirements-train.txt)
 
 # 1. Extract 64^3 sparse voxel shards from your own licensed builds
 python scripts/extract_dataset.py --input path/to/your_builds --output data/shards --workers 8

@@ -1,0 +1,77 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcvoxel"
+version = "0.1.0"
+description = "Pure-PyTorch 3D voxel diffusion research suite & pure-CPU neuro-symbolic architecture compiler for Minecraft Java Edition"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [
+    { name = "MCVoxelAI / Ouranos Contributors" },
+]
+keywords = [
+    "minecraft",
+    "voxel",
+    "diffusion",
+    "dit",
+    "3d-generation",
+    "neuro-symbolic",
+    "procedural-generation",
+    "pytorch",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+# Lightweight pure-CPU core dependencies (~35 MB, zero PyTorch/CUDA required)
+dependencies = [
+    "numpy>=1.26.0",
+    "scipy>=1.12.0",
+    "nbtlib>=2.0.4",
+    "pillow>=10.0.0",
+    "py7zr>=0.22.0",
+]
+
+[project.optional-dependencies]
+train = [
+    "torch>=2.5.0",
+    "torchvision>=0.20.0",
+    "tqdm>=4.66.0",
+    "einops>=0.8.0",
+    "safetensors>=0.4.5",
+    "huggingface_hub>=0.26.0",
+    "pyarrow>=17.0.0",
+    "matplotlib>=3.9.0",
+    "pyyaml>=6.0.0",
+    "transformers>=4.49.0",
+    "sentencepiece>=0.2.0",
+    "protobuf>=4.25.0",
+]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/ChthollySeniorious1105/MCVoxelAI"
+Repository = "https://github.com/ChthollySeniorious1105/MCVoxelAI"
+Releases = "https://github.com/ChthollySeniorious1105/MCVoxelAI/releases"
+Ouranix = "https://github.com/ChthollySeniorious1105/ouranix"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["mcvoxel*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]

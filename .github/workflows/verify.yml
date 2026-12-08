@@ -14,7 +14,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install lightweight core dependencies (~35 MB)
-        run: pip install -r requirements-core.txt
-      - name: Run deterministic ArchDSL & ArchSynth baseline checks
+      - name: Editable install (lightweight pure-CPU core + pytest)
+        run: pip install -e ".[dev]"
+      - name: Run smoke test suite (all 8 ArchDSL blueprints + .schem round-trip + ArchSynth)
+        run: pytest -v
+      - name: Run deterministic golden baseline self-check
         run: python scripts/verify_baseline.py
