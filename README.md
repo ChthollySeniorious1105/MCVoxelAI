@@ -28,6 +28,8 @@ We trained four generations of native 3D Minecraft generative models on a single
 | **Stage B: Neural Coloring** | `VoxelPainter3D` MaskGIT-3D (37.8M) / `MatVAE3D` (31.7M) + `MatDiT3D` / SDXL ControlNet | 12,000-step painter schedule & multi-view projection | Captures global palette mood, but struggles with 1-block discrete trim/stair/window consistency |
 | **Pivot: `ArchDSL` (`96³`)** | 28-primitive Neuro-Symbolic 3D Compiler + optional BYOK LLM Planner | **~0.05s** voxel compile (`0.41s` for all 8 builds), **~0.25s** incl. `.schem` + 4-view PNG; ~15–20s w/ LLM | **0 MB GPU VRAM**, **0 clipped voxels**, exact directional stairs/slabs/logs, bit-exact reproducible |
 
+> **Note on Archived Logs**: Because this project has been shelved for a long time, some of the original training logs and raw experiment data can no longer be recovered — apologies for the missing records.（由于项目搁置过久，部分日志数据已经翻不出来，很抱歉。）
+
 ### What We Learned (The Engineering Verdict)
 
 On a single **32 GB GPU**, end-to-end 3D voxel diffusion **does not reach Minecraft's "buildable" bar**:
